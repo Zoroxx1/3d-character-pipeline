@@ -1,5 +1,10 @@
 # Character v2 — Hero Character Architecture
 
+> ⚠️ **DEPRECATED / CANCELLED (2026-12-20):** the male biker-jacket character target was
+> cancelled after visual QA failed on `previews/v2/`. The pipeline is superseded by
+> **`docs/CHARACTER_V3_ARCHITECTURE.md`** (anime-girl target). This document is kept
+> for reference only.
+
 **Goal:** replace the v1 primitive placeholder with a hero-grade stylized-realistic male
 character (static A-pose), rigged to `Hero_Rig_Mixamo`, dressed in the hero outfit from the
 *3D Character Pipeline Blueprint* (Google Doc `14WXwyDMx4lJMKL3p9KTw_c8xr5huO6lQXr380CdeOGE`).
