@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "name": "hero-anime-girl",
+    "target": "anime girl from the user's reference sheets (assets/reference/)",
+    "reference_status": "received 2026-12-20 — 5 unique sheets (sheet_05 was an md5-identical duplicate of sheet_02); clarity verdict EXCELLENT; analysis in docs/CHARACTER_V3_SPEC.md",
+    "base_route": "VRoid Studio .vrm export (user decision) — see docs/CHARACTER_V3_SPEC.md §5",
+    "session_axis": {"height_m": 1.65, "up": "Z", "forward": "-Y"}
+  },
+  "base_asset": {
+    "path": "assets/hero_anime_base.vrm",
+    "target_height_m": 1.65,
+    "face_direction": "-Y",
+    "exclude_mesh_patterns": ["icosphere", "^sphere$", "^cube$", "^plane$"]
+  },
+  "rig": {
+    "canonical_prefix": "mixamorig:",
+    "canonical_targets": [
+      "mixamorig:Hips", "mixamorig:Spine", "mixamorig:Spine1", "mixamorig:Spine2",
+      "mixamorig:Neck", "mixamorig:Head",
+      "mixamorig:LeftShoulder", "mixamorig:LeftArm", "mixamorig:LeftForeArm", "mixamorig:LeftHand",
+      "mixamorig:RightShoulder", "mixamorig:RightArm", "mixamorig:RightForeArm", "mixamorig:RightHand",
+      "mixamorig:LeftUpLeg", "mixamorig:LeftLeg", "mixamorig:LeftFoot", "mixamorig:LeftToeBase",
+      "mixamorig:RightUpLeg", "mixamorig:RightLeg", "mixamorig:RightFoot", "mixamorig:RightToeBase"
+    ],
+    "hand_finger_bones_optional": true
+  },
+  "materials": {
+    "notes": "Palette sampled from sheet_04 PALETTE chips + sheet_06 material spheres — see docs/CHARACTER_V3_SPEC.md §4. Imported textures win; these colors are fallbacks/toon ramp values.",
+    "classes": {
+      "skin": {
+        "match": ["skin", "face", "body", "hand", "arm", "leg", "chest", "torso", "neck"],
+        "exclude_match": ["cloth", "jacket", "tank", "pant", "boot", "glove", "hair", "brow", "eye", "lash"],
+        "lit_color": [0.882, 0.726, 0.627],
+        "shade_color": [0.753, 0.553, 0.447],
+        "cel_shade_mix": 0.55,
+        "roughness": 0.55,
+        "rim_strength": 0.10,
+        "sheen_strength": 0.18,
+        "outline_width": 0.0016
+      },
+      "hair": {
+        "match": ["hair", "bangs", "fringe", "ponytail", "twin"],
+        "exclude_match": ["skin", "eye"],
+        "lit_color": [0.165, 0.173, 0.192],
+        "shade_color": [0.078, 0.086, 0.106],
+        "cel_shade_mix": 0.62,
+        "roughness": 0.32,
+        "rim_strength": 0.34,
+        "sheen_strength": 0.42,
+        "sheen_color": [0.337, 0.369, 0.420],
+        "outline_width": 0.0032
+      },
+      "eyes": {
+        "match": ["iris", "pupil", "eye", "eyeball", "sclera", "highlight"],
+        "exclude_match": ["skin", "lash", "brow"],
+        "lit_color": [0.878, 0.855, 0.831],
+        "shade_color": [0.722, 0.698, 0.678],
+        "cel_shade_mix": 0.25,
+        "roughness": 0.12,
+        "rim_strength": 0.0,
+        "sheen_strength": 0.0,
+        "outline_width": 0.0
+      },
+      "leather": {
+        "match": ["jacket", "leather", "biker", "harness", "glove", "strap", "belt"],
+        "exclude_match": ["buckle", "zip", "metal"],
+        "lit_color": [0.173, 0.173, 0.180],
+        "shade_color": [0.090, 0.094, 0.106],
+        "cel_shade_mix": 0.60,
+        "roughness": 0.38,
+        "rim_strength": 0.32,
+        "sheen_strength": 0.30,
+        "outline_width": 0.0026
+      },
+      "cloth": {
+        "match": ["cloth", "tank", "shirt", "top", "pant", "cargo", "trouser", "denim", "ribbed"],
+        "exclude_match": ["skin", "boot", "glove"],
+        "lit_color": [0.243, 0.243, 0.251],
+        "shade_color": [0.141, 0.157, 0.188],
+        "cel_shade_mix": 0.58,
+        "roughness": 0.72,
+        "rim_strength": 0.18,
+        "sheen_strength": 0.10,
+        "outline_width": 0.0024
+      },
+      "shoes": {
+        "match": ["shoe", "boot", "sole", "sneaker", "footwear"],
+        "exclude_match": ["skin", "sock"],
+        "lit_color": [0.149, 0.149, 0.165],
+        "shade_color": [0.071, 0.071, 0.082],
+        "cel_shade_mix": 0.58,
+        "roughness": 0.45,
+        "rim_strength": 0.12,
+        "sheen_strength": 0.12,
+        "outline_width": 0.0022
+      },
+      "accessory": {
+        "match": ["accessory", "glasses", "chain", "necklace", "earcuff", "cuff", "buckle", "zip", "metal", "pendant", "jewelry", "bag", "strap"],
+        "exclude_match": ["cloth", "jacket"],
+        "lit_color": [0.706, 0.710, 0.725],
+        "shade_color": [0.427, 0.439, 0.463],
+        "cel_shade_mix": 0.40,
+        "roughness": 0.28,
+        "metallic": 0.85,
+        "rim_strength": 0.30,
+        "sheen_strength": 0.10,
+        "outline_width": 0.0012
+      }
+    },
+    "outline": {
+      "thickness_scale": 1.0,
+      "silhouette_width": 0.0032,
+      "inner_detail_width": 0.0012,
+      "thickness_by_class": {
+        "hair": 0.0032,
+        "cloth": 0.0024,
+        "leather": 0.0026,
+        "skin": 0.0016,
+        "shoes": 0.0022,
+        "eyes": 0.0,
+        "accessory": 0.0012
+      },
+      "exclude_patterns": ["eyeline", "eyelash", "lash", "alpha", "outline", "particle"]
+    }
+  },
+  "accessories": {
+    "items": [
+      {"name": "necklace_layered", "mesh_path": "assets/accessories/necklace_layered.glb", "anchor": {"bone": "mixamorig:Neck", "offset": [0, 0, 0], "rotation_euler_deg": [0, 0, 0], "scale": 1.0}, "required": false, "source": "image-to-3D of sheet_06 JEWELRY callout (layered chain necklace w/ pendant)"},
+      {"name": "ear_cuffs", "mesh_path": "assets/accessories/ear_cuffs.glb", "anchor": {"bone": "mixamorig:Head", "offset": [0, 0, 0], "rotation_euler_deg": [0, 0, 0], "scale": 1.0}, "required": false, "source": "sheet_06 JEWELRY callout (silver ear cuffs, 2-3 helix + lobe per ear)"},
+      {"name": "jacket_biker_cropped", "mesh_path": "assets/accessories/jacket_biker_cropped.glb", "anchor": {"bone": "mixamorig:Spine2", "offset": [0, 0, 0], "rotation_euler_deg": [0, 0, 0], "scale": 1.0}, "required": true, "state": "WORN (canonical; off-shoulder look is a later variant)", "source": "sheet_06 CROPPED LEATHER JACKET callout"},
+      {"name": "gloves_fingerless", "mesh_path": "assets/accessories/gloves_fingerless.glb", "anchor": {"bone": "mixamorig:LeftHand", "offset": [0, 0, 0], "rotation_euler_deg": [0, 0, 0], "scale": 1.0}, "required": true, "source": "sheet_06 FINGERLESS GLOVE callout (palm + back view)"},
+      {"name": "belt_tactical", "mesh_path": "assets/accessories/belt_tactical.glb", "anchor": {"bone": "mixamorig:Hips", "offset": [0, 0, 0], "rotation_euler_deg": [0, 0, 0], "scale": 1.0}, "required": true, "source": "sheet_06 HARNESS & BELT BUCKLE callout"},
+      {"name": "harness_thigh", "mesh_path": "assets/accessories/harness_thigh.glb", "anchor": {"bone": "mixamorig:RightUpLeg", "offset": [0, 0, 0], "rotation_euler_deg": [0, 0, 0], "scale": 1.0}, "required": true, "source": "sheet_06 HARNESS callout (dual straps + hanging strap w/ clips)"},
+      {"name": "boots_combat", "mesh_path": "assets/accessories/boots_combat.glb", "anchor": {"bone": "mixamorig:LeftFoot", "offset": [0, 0, 0], "rotation_euler_deg": [0, 0, 0], "scale": 1.0}, "required": true, "source": "sheet_06 COMBAT BOOT callout (side + sole views)"}
+    ]
+  },
+  "studio": {
+    "bg_type": "dome",
+    "dome_radius_m": 4.2,
+    "dome_center_z_m": 1.35,
+    "bg_color": [0.80, 0.83, 0.88],
+    "bg_color_top": [0.55, 0.58, 0.64],
+    "bg_gradient": true,
+    "shadow_catcher_floor": true,
+    "key_energy": 1.35,
+    "fill_energy": 0.85,
+    "rim_energy": 0.55,
+    "world_strength": 0.55
+  },
+  "render": {
+    "engine": "BLENDER_EEVEE_NEXT",
+    "device": "GPU",
+    "resolution": [1080, 1920],
+    "samples": 64,
+    "taa_render_samples": 64,
+    "use_bloom": true,
+    "bloom_intensity": 0.025,
+    "use_gtao": true,
+    "views": [
+      {"name": "front", "azimuth_deg": 0.0, "elevation_deg": 0.0, "lens_mm": 65, "target_z_frac": 0.52, "file": "front.png"},
+      {"name": "three_quarter", "azimuth_deg": 38.0, "elevation_deg": 0.0, "lens_mm": 65, "target_z_frac": 0.52, "file": "three_quarter.png"},
+      {"name": "side", "azimuth_deg": 90.0, "elevation_deg": 0.0, "lens_mm": 65, "target_z_frac": 0.52, "file": "side.png"},
+      {"name": "back", "azimuth_deg": 180.0, "elevation_deg": 0.0, "lens_mm": 65, "target_z_frac": 0.52, "file": "back.png"},
+      {"name": "closeup_face_outfit", "azimuth_deg": 16.0, "elevation_deg": 4.0, "lens_mm": 85, "target_z_frac": 0.935, "dist_extra_m": 0.32, "file": "closeup_face_outfit.png", "comment": "face + necklace/ear-cuff/jacket-collar detail; renamed from v2 closeup_head_jacket"}
+    ],
+    "output_dir": "previews/v3",
+    "dof_closeup": {"fstop": 2.8, "focus_dist_m": 1.1},
+    "icc_profile": "sRGB",
+    "view_transform": "Standard"
+  }
+}
