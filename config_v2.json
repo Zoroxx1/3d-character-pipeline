@@ -1,0 +1,127 @@
+{
+  "project": "3D Character Pipeline \u2014 Hero Character v2",
+  "version": "2.0.0",
+  "blueprint_doc_id": "14WXwyDMx4lJMKL3p9KTw_c8xr5huO6lQXr380CdeOGE",
+  "engine": "BLENDER_EEVEE",
+  "blender_version": "5.0.0",
+  "base_asset": {
+    "path": "assets/hero_base_body.glb",
+    "generator": "MPFB2 2.0.18 (CC0 output)",
+    "target_height_m": 1.82,
+    "rig": "mixamorig:* (52 bones, painted weights)"
+  },
+  "armature_extra_bones": {
+    "jacket_tail_left": [
+      [
+        0.15,
+        0.085,
+        1.0
+      ],
+      [
+        0.175,
+        0.115,
+        0.78
+      ]
+    ],
+    "jacket_tail_right": [
+      [
+        -0.15,
+        0.085,
+        1.0
+      ],
+      [
+        -0.175,
+        0.115,
+        0.78
+      ]
+    ],
+    "chain_anchor_z": 0.97,
+    "chain_segment_len": 0.075,
+    "chain_x": 0.215,
+    "chain_y": -0.02
+  },
+  "outfit": {
+    "jacket_offset_m": 0.032,
+    "jacket_thickness_m": 0.014,
+    "jacket_hem_z": 0.92,
+    "jacket_shoulder_z": 1.465,
+    "collar_height_m": 0.085,
+    "lapel_width_m": 0.062,
+    "lapel_fold_deg": 52.0,
+    "zipper_tooth_m": 0.0075,
+    "cuff_strap_width_m": 0.045,
+    "tail_length_m": 0.24,
+    "shirt_offset_m": 0.012,
+    "trouser_offset_m": 0.014,
+    "knee_z": 0.5,
+    "boot_shaft_z": 0.19,
+    "boot_sole_thickness_m": 0.032,
+    "eyelets_per_side": 6
+  },
+  "accessories": {
+    "shoulder_spikes_per_side": 4,
+    "lapel_spikes_per_side": 2,
+    "spike_height_m": 0.06,
+    "spike_base_radius_m": 0.014,
+    "chain_links_per_chain": 10,
+    "chain_link_major_r": 0.017,
+    "chain_link_minor_r": 0.0038,
+    "belt_width_m": 0.052
+  },
+  "hair": {
+    "card_count": 140,
+    "card_width_m": 0.013,
+    "seed": 20261220
+  },
+  "studio": {
+    "cyclorama_radius_m": 5.0,
+    "key_energy": 260.0,
+    "fill_energy": 95.0,
+    "rim_energy": 200.0
+  },
+  "render": {
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 30,
+    "output_dir": "previews/v2",
+    "views": [
+      {
+        "file": "front.png",
+        "azimuth_deg": 0.0,
+        "elevation_deg": 2.0,
+        "distance_m": 3.9,
+        "focal_mm": 65.0
+      },
+      {
+        "file": "three_quarter.png",
+        "azimuth_deg": 45.0,
+        "elevation_deg": 2.0,
+        "distance_m": 3.9,
+        "focal_mm": 65.0
+      },
+      {
+        "file": "side.png",
+        "azimuth_deg": 90.0,
+        "elevation_deg": 2.0,
+        "distance_m": 3.9,
+        "focal_mm": 65.0
+      },
+      {
+        "file": "back.png",
+        "azimuth_deg": 180.0,
+        "elevation_deg": 2.0,
+        "distance_m": 3.9,
+        "focal_mm": 65.0
+      },
+      {
+        "file": "closeup_head_jacket.png",
+        "azimuth_deg": 25.0,
+        "elevation_deg": 6.0,
+        "distance_m": 1.25,
+        "focal_mm": 85.0
+      }
+    ]
+  }
+}

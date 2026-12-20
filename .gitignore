@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+
+# Generated build artifact (regenerate with scripts/v2/run_character_v2.py)
+character_v2.blend
+
+# QA scratch
+.qa_tmp/
+
+# Blender backups
+*.blend1
