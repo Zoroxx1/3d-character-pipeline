@@ -125,10 +125,19 @@ preservation. Nothing about an accessory is ever generated from math.
 
 Output: `character_v3.blend` + the 5 previews.
 
-## 8. Pending (blocked on reference image)
+## 8. Status update (2026-12-20 — reference received)
 
-- Exact color palette → `config_v3.json → materials.classes.*.colors`
-- Hair style/color + outfit inventory → `config_v3.json → match_notes`
-- Accessory list + anchors → `config_v3.json → accessories`
-- VRoid slider mapping table (face/eyes/hair proportions)
-- Likeness verdict + clearness assessment of the reference itself
+The reference sheets arrived in chat (5 unique sheets, now in `assets/reference/`).
+Clarity verdict: **EXCELLENT** — full analysis, palette, proportions, inventory and the
+VRoid build guide are in **`docs/CHARACTER_V3_SPEC.md`**. Resolved: palette →
+`config_v3.json → materials.classes`, hair/outfit/accessory inventory → `config_v3.json →
+accessories` + SPEC §3, VRoid slider guide → SPEC §5.
+
+Still pending (not blocked on the image):
+
+- `assets/hero_anime_base.vrm` — VRoid Studio export on the Mac (SPEC §5)
+- Accessory/clothing meshes in `assets/accessories/` (jacket, gloves, belt, harness,
+  boots, necklace, ear cuffs) — image-to-3D from the sheet-06 callouts or free packs
+  (SPEC §6); all entries in `config_v3.json → accessories` are pre-wired and optional
+  (`required: false` warns and skips)
+- The 5 EEVEE renders → `previews/v3/` (Mac builder), then the likeness verdict
