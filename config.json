@@ -1,0 +1,27 @@
+{
+  "project": "3D Character Pipeline Blueprint",
+  "version": "1.0.0",
+  "engine": "BLENDER_EEVEE",
+  "blender_version": "5.0.0",
+  "armature_standard": "Mixamo/BVH Humanoid",
+  "resolution": {
+    "preview": [720, 1280],
+    "production": [1080, 1920]
+  },
+  "fps": 30,
+  "loop": {
+    "frame_start": 1,
+    "frame_end": 120
+  },
+  "verification_keyframes": [
+    {"id": "frame_1", "frame": 1, "label": "Initial reference / rest contact pose", "file": "previews/preview_01_rest.png"},
+    {"id": "mid_sequence", "frame": 30, "label": "Peak dynamic extension / core dance pose", "file": "previews/preview_02_mid.png"},
+    {"id": "apex_frame", "frame": 60, "label": "Maximum velocity / chain swing & cloth displacement", "file": "previews/preview_03_apex.png"},
+    {"id": "loop_boundary", "frame": 120, "label": "Loop boundary before transition to frame 1", "file": "previews/preview_04_loop.png"}
+  ],
+  "verification_rules": [
+    "Rule 1 (Silhouette & Interpenetration): Heavy leather jacket maintains volume and grain without inner mesh clipping.",
+    "Rule 2 (Accessory Binding): Metal spikes and suspended chain roots remain rigidly attached to parent fixtures.",
+    "Rule 3 (Visual Uniformity): Anatomy proportions, contrast ratios, and camera composition remain identical across samples."
+  ]
+}

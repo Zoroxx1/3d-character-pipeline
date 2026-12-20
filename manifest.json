@@ -1,0 +1,139 @@
+{
+  "manifest_version": "1.0.0",
+  "pipeline": "3D Character Pipeline Blueprint",
+  "generated_at": "2026-12-20T16:48:30+05:30",
+  "root_dir": "/Users/apple/Desktop/3D trial",
+  "blend_file": "character_pipeline.blend",
+  "armature": {
+    "name": "Hero_Rig_Mixamo",
+    "standard": "Mixamo/BVH",
+    "bones": [
+      "mixamorig:Hips",
+      "mixamorig:Spine",
+      "mixamorig:Spine1",
+      "mixamorig:Spine2",
+      "mixamorig:Neck",
+      "mixamorig:Head",
+      "mixamorig:LeftShoulder",
+      "mixamorig:LeftArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:LeftHand",
+      "mixamorig:RightShoulder",
+      "mixamorig:RightArm",
+      "mixamorig:RightForeArm",
+      "mixamorig:RightHand",
+      "mixamorig:LeftUpLeg",
+      "mixamorig:LeftLeg",
+      "mixamorig:LeftFoot",
+      "mixamorig:LeftToeBase",
+      "mixamorig:RightUpLeg",
+      "mixamorig:RightLeg",
+      "mixamorig:RightFoot",
+      "mixamorig:RightToeBase",
+      "chain_left_01",
+      "chain_left_02",
+      "chain_left_03",
+      "chain_left_04",
+      "chain_right_01",
+      "chain_right_02",
+      "chain_right_03",
+      "chain_right_04",
+      "jacket_tail_left",
+      "jacket_tail_right"
+    ]
+  },
+  "assets": [
+    {
+      "id": "base_body",
+      "name": "Hero_Body_Base",
+      "category": "character_mesh",
+      "material": "MAT_Skin_Stylized",
+      "parent": "Hero_Rig_Mixamo"
+    },
+    {
+      "id": "inner_shirt",
+      "name": "Hero_Inner_Shirt",
+      "category": "clothing_base",
+      "material": "MAT_Cotton_Charcoal",
+      "parent": "Hero_Rig_Mixamo"
+    },
+    {
+      "id": "trousers",
+      "name": "Hero_Trousers",
+      "category": "clothing_base",
+      "material": "MAT_Denim_Dark",
+      "parent": "Hero_Rig_Mixamo"
+    },
+    {
+      "id": "boots",
+      "name": "Hero_Boots",
+      "category": "footwear",
+      "material": "MAT_Leather_Heavy",
+      "parent": "Hero_Rig_Mixamo"
+    },
+    {
+      "id": "leather_jacket",
+      "name": "Hero_Leather_Jacket",
+      "category": "outerwear",
+      "material": "MAT_Leather_Heavy",
+      "parent": "Hero_Rig_Mixamo",
+      "layered_offset_m": 0.022
+    },
+    {
+      "id": "shoulder_spikes",
+      "name": "Jacket_Shoulder_Spikes",
+      "category": "surface_fixture",
+      "material": "MAT_Chrome_Spike",
+      "parent_bones": ["mixamorig:LeftShoulder", "mixamorig:RightShoulder", "mixamorig:Spine2"]
+    },
+    {
+      "id": "utility_chains",
+      "name": "Waist_Utility_Chains",
+      "category": "suspended_accessory",
+      "material": "MAT_Chrome_Chain",
+      "constraint": "DAMPED_TRACK",
+      "parent_bones": ["chain_left_01", "chain_left_02", "chain_left_03", "chain_left_04", "chain_right_01", "chain_right_02", "chain_right_03", "chain_right_04"]
+    }
+  ],
+  "materials": {
+    "MAT_Leather_Heavy": {
+      "type": "Principled BSDF (Procedural PBR)",
+      "features": ["wear_hue_variation", "dynamic_roughness_map", "tangent_normal_micro_grain", "stitch_seam_bump"]
+    },
+    "MAT_Chrome_Spike": {
+      "type": "Principled BSDF",
+      "metallic": 1.0,
+      "roughness": 0.08
+    },
+    "MAT_Chrome_Chain": {
+      "type": "Principled BSDF",
+      "metallic": 0.98,
+      "roughness": 0.14
+    },
+    "MAT_Skin_Stylized": {
+      "type": "Principled BSDF",
+      "roughness": 0.45
+    },
+    "MAT_Cotton_Charcoal": {
+      "type": "Principled BSDF",
+      "roughness": 0.85
+    },
+    "MAT_Denim_Dark": {
+      "type": "Principled BSDF",
+      "roughness": 0.88
+    }
+  },
+  "scripts": [
+    "scripts/phase1_base_rig.py",
+    "scripts/phase2_outfit_assets.py",
+    "scripts/phase3_animation_physics.py",
+    "scripts/phase4_lighting_render.py",
+    "scripts/run_pipeline.py"
+  ],
+  "previews": [
+    "previews/preview_01_rest.png",
+    "previews/preview_02_mid.png",
+    "previews/preview_03_apex.png",
+    "previews/preview_04_loop.png"
+  ]
+}
