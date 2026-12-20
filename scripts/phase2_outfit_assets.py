@@ -2,8 +2,10 @@
 Phase 2: Layered outfit & micro-details:
 - Structural inner shirt, slim trousers, heavy boots
 - Heavy leather jacket layered over inner clothing (preventing clipping)
-- Custom procedural PBR leather shader (wear color variation, dynamic roughness, micro-grain normal bump)
+- Custom procedural PBR leather shader (wear color variation, dynamic roughness,
+  micro-grain normal bump + stitch-seam groove/stitch bumps)
 - Rigidly parented conical chrome spikes on shoulder pads & lapels
+  (surface-anchored, tips facing outward; tail-space bone-parent compensation)
 - Dangling waist utility chains with bone chains + DAMPED_TRACK constraints
 """
 import math
@@ -60,17 +62,82 @@ def make_leather_material(name="MAT_Leather_Heavy"):
     nt.links.new(wear_noise.outputs["Fac"], rough_ramp.inputs["Fac"])
     nt.links.new(rough_ramp.outputs["Color"], bsdf.inputs["Roughness"])
 
-    # Micro-grain Voronoi + Bump for tangent-space leather grain
+    # Micro-grain Voronoi for tangent-space leather grain
     voronoi = nt.nodes.new("ShaderNodeTexVoronoi")
     voronoi.location = (-480, -210)
     voronoi.inputs["Scale"].default_value = 145.0
     nt.links.new(tex_coord.outputs["Object"], voronoi.inputs["Vector"])
 
+    # Stitch seam grooves (thin band per wave cycle) ...
+    seam_wave = nt.nodes.new("ShaderNodeTexWave")
+    seam_wave.name = seam_wave.label = "Stitch_Seam_Wave"
+    seam_wave.location = (-480, -430)
+    seam_wave.wave_type = "BANDS"
+    seam_wave.bands_direction = "X"
+    seam_wave.inputs["Scale"].default_value = 2.4
+    seam_wave.inputs["Distortion"].default_value = 0.8
+    seam_wave.inputs["Detail"].default_value = 1.0
+    nt.links.new(tex_coord.outputs["Object"], seam_wave.inputs["Vector"])
+
+    seam_band = nt.nodes.new("ShaderNodeValToRGB")
+    seam_band.name = seam_band.label = "Stitch_Seam_Band"
+    seam_band.location = (-160, -430)
+    seam_band.color_ramp.elements[0].position = 0.90
+    seam_band.color_ramp.elements[1].position = 0.99
+    nt.links.new(seam_wave.outputs["Fac"], seam_band.inputs["Fac"])
+
+    # ... plus dashed stitch bumps running along each seam
+    dash_wave = nt.nodes.new("ShaderNodeTexWave")
+    dash_wave.name = dash_wave.label = "Stitch_Dash_Wave"
+    dash_wave.location = (-480, -650)
+    dash_wave.wave_type = "BANDS"
+    dash_wave.bands_direction = "Y"
+    dash_wave.inputs["Scale"].default_value = 40.0
+    dash_wave.inputs["Distortion"].default_value = 0.0
+    nt.links.new(tex_coord.outputs["Object"], dash_wave.inputs["Vector"])
+
+    dash_band = nt.nodes.new("ShaderNodeValToRGB")
+    dash_band.name = dash_band.label = "Stitch_Dash_Band"
+    dash_band.location = (-160, -650)
+    dash_band.color_ramp.elements[0].position = 0.42
+    dash_band.color_ramp.elements[1].position = 0.58
+    nt.links.new(dash_wave.outputs["Fac"], dash_band.inputs["Fac"])
+
+    stitch_mask = nt.nodes.new("ShaderNodeMath")
+    stitch_mask.name = stitch_mask.label = "Stitch_Mask"
+    stitch_mask.operation = "MULTIPLY"
+    stitch_mask.location = (60, -560)
+    nt.links.new(seam_band.outputs["Color"], stitch_mask.inputs[0])
+    nt.links.new(dash_band.outputs["Color"], stitch_mask.inputs[1])
+
+    # Height = grain - seam groove + stitch thread
+    groove = nt.nodes.new("ShaderNodeMath")
+    groove.name = groove.label = "Seam_Groove"
+    groove.operation = "MULTIPLY"
+    groove.inputs[1].default_value = 0.65
+    groove.location = (60, -430)
+    nt.links.new(seam_band.outputs["Color"], groove.inputs[0])
+
+    grain_minus_groove = nt.nodes.new("ShaderNodeMath")
+    grain_minus_groove.name = grain_minus_groove.label = "Grain_Minus_Groove"
+    grain_minus_groove.operation = "SUBTRACT"
+    grain_minus_groove.location = (220, -320)
+    nt.links.new(voronoi.outputs["Distance"], grain_minus_groove.inputs[0])
+    nt.links.new(groove.outputs["Value"], grain_minus_groove.inputs[1])
+
+    stitch_height = nt.nodes.new("ShaderNodeMath")
+    stitch_height.name = stitch_height.label = "Stitch_Height"
+    stitch_height.operation = "MULTIPLY_ADD"
+    stitch_height.location = (380, -320)
+    nt.links.new(stitch_mask.outputs["Value"], stitch_height.inputs[0])
+    stitch_height.inputs[1].default_value = 0.8
+    nt.links.new(grain_minus_groove.outputs["Value"], stitch_height.inputs[2])
+
     bump = nt.nodes.new("ShaderNodeBump")
-    bump.location = (40, -180)
+    bump.location = (540, -260)
     bump.inputs["Strength"].default_value = 0.38
     bump.inputs["Distance"].default_value = 0.004
-    nt.links.new(voronoi.outputs["Distance"], bump.inputs["Height"])
+    nt.links.new(stitch_height.outputs["Value"], bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
 
     return mat
@@ -131,6 +198,18 @@ def create_mesh_obj(name, bm, mat, col, arm_obj=None):
     if arm_obj is not None:
         bind_by_height_and_side(obj, arm_obj)
     return obj
+
+
+def bone_parent_inverse(arm_obj, bone):
+    """Inverse of the bone *tail* space.
+
+    Blender bone parenting attaches children to the bone tail, so compensating
+    with only (arm.matrix_world @ bone.matrix_local) leaves a constant residual
+    offset equal to the bone vector. Including the tail translation keeps the
+    child at its modeled world coordinates at rest.
+    """
+    tail_space = arm_obj.matrix_world @ bone.matrix_local @ Matrix.Translation((0.0, bone.length, 0.0))
+    return tail_space.inverted()
 
 
 def build_outfit_and_accessories(arm_obj):
@@ -200,8 +279,12 @@ def build_outfit_and_accessories(arm_obj):
                 depth=0.055,
                 matrix=Matrix.Translation((off_x, 0.0, off_z + 0.02)) @ Matrix.Rotation(math.radians(-22 * s), 4, "Y"),
             )
-        # Lapel spikes
+        # Lapel spikes (surface-anchored on the jacket lapel line, tips facing outward)
         for i in range(2):
+            lz = 1.44 + i * 0.035
+            off_x = 0.095 * s
+            r_j = 0.188 + (lz - 0.92) / 0.57 * (0.212 - 0.188)
+            off_y = -math.sqrt(max(r_j * r_j - off_x * off_x, 0.0)) - 0.010
             bmesh.ops.create_cone(
                 bm_s,
                 cap_ends=True,
@@ -210,13 +293,14 @@ def build_outfit_and_accessories(arm_obj):
                 radius1=0.010,
                 radius2=0.001,
                 depth=0.036,
-                matrix=Matrix.Translation((0.095 * s, -0.145, 1.44 + i * 0.035)) @ Matrix.Rotation(math.radians(-78), 4, "X"),
+                matrix=Matrix.Translation((off_x, off_y, lz)) @ Matrix.Rotation(math.radians(78), 4, "X"),
             )
         sp_obj = create_mesh_obj(f"Jacket_Spikes_{side}", bm_s, mat_spike, col_acc)
         sp_obj.parent = arm_obj
         sp_obj.parent_type = "BONE"
         sp_obj.parent_bone = f"mixamorig:{side}Shoulder"
-        sp_obj.matrix_parent_inverse = (arm_obj.matrix_world @ arm_obj.data.bones[f"mixamorig:{side}Shoulder"].matrix_local).inverted()
+        sp_obj.matrix_parent_inverse = bone_parent_inverse(
+            arm_obj, arm_obj.data.bones[f"mixamorig:{side}Shoulder"])
 
     # 6. Dangling utility chains anchored to bone chains (chain_left_01..04, chain_right_01..04)
     for side, s in (("left", 1.0), ("right", -1.0)):
@@ -231,7 +315,7 @@ def build_outfit_and_accessories(arm_obj):
             c_obj.parent = arm_obj
             c_obj.parent_type = "BONE"
             c_obj.parent_bone = bname
-            c_obj.matrix_parent_inverse = (arm_obj.matrix_world @ bone.matrix_local).inverted()
+            c_obj.matrix_parent_inverse = bone_parent_inverse(arm_obj, bone)
             # Position at bone midpoint
             mid = (bone.head_local + bone.tail_local) * 0.5
             c_obj.location = mid
@@ -244,7 +328,7 @@ def build_outfit_and_accessories(arm_obj):
         k_obj.parent = arm_obj
         k_obj.parent_type = "BONE"
         k_obj.parent_bone = f"chain_{side}_04"
-        k_obj.matrix_parent_inverse = (arm_obj.matrix_world @ tip_bone.matrix_local).inverted()
+        k_obj.matrix_parent_inverse = bone_parent_inverse(arm_obj, tip_bone)
 
 
 def run_phase2(arm_obj):
