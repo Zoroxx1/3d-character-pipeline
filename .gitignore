@@ -2,8 +2,9 @@
 __pycache__/
 *.pyc
 
-# Generated build artifact (regenerate with scripts/v2/run_character_v2.py)
+# Generated build artifacts (regenerate with the run_character_v* entry points)
 character_v2.blend
+character_v3.blend
 
 # QA scratch
 .qa_tmp/

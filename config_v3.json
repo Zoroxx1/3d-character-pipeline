@@ -1,0 +1,321 @@
+{
+  "meta": {
+    "target": "anime girl from reference image",
+    "reference_status": "NOT_RECEIVED \u2014 fill materials/classes colors + accessories + match_notes after attaching assets/reference/character_reference.png",
+    "phase": "v3",
+    "pose": "static A-pose only"
+  },
+  "base_asset": {
+    "path": "assets/hero_anime_base.vrm",
+    "target_height_m": 1.65,
+    "face_direction": "-Y",
+    "exclude_mesh_patterns": [
+      "icosphere",
+      "^sphere$",
+      "^cube$",
+      "^plane$"
+    ]
+  },
+  "rig": {
+    "canonical_prefix": "mixamorig:",
+    "rename_bones": true,
+    "unknown_bone_policy": "keep"
+  },
+  "materials": {
+    "outline": {
+      "enabled": true,
+      "width_scale": 1.0,
+      "color": [
+        0.016,
+        0.014,
+        0.022
+      ],
+      "exclude_patterns": [
+        "eyeline",
+        "eyelash",
+        "lash",
+        "alpha",
+        "outline"
+      ]
+    },
+    "skip_patterns": [
+      "outline"
+    ],
+    "classes": {
+      "skin": {
+        "match": [
+          "skin",
+          "face",
+          "body",
+          "head",
+          "neck",
+          "arm",
+          "hand",
+          "leg"
+        ],
+        "shadow_color": [
+          0.72,
+          0.42,
+          0.4
+        ],
+        "lit_color": [
+          1.0,
+          0.87,
+          0.82
+        ],
+        "stops": [
+          0.34,
+          0.37,
+          0.62
+        ],
+        "rim_strength": 0.18,
+        "sheen": 0.1,
+        "outline_width": 0.0016,
+        "specular": 0.35
+      },
+      "hair": {
+        "match": [
+          "hair",
+          "bang",
+          "tail",
+          "braid",
+          "ponytail",
+          "twintail"
+        ],
+        "shadow_color": [
+          0.045,
+          0.038,
+          0.062
+        ],
+        "lit_color": [
+          0.115,
+          0.095,
+          0.145
+        ],
+        "stops": [
+          0.3,
+          0.33,
+          0.58
+        ],
+        "rim_strength": 0.35,
+        "sheen": 0.55,
+        "outline_width": 0.0022,
+        "specular": 0.3
+      },
+      "eyes": {
+        "match": [
+          "eye",
+          "iris",
+          "pupil",
+          "highlight",
+          "sclera"
+        ],
+        "shadow_color": [
+          0.1,
+          0.12,
+          0.16
+        ],
+        "lit_color": [
+          0.2,
+          0.24,
+          0.3
+        ],
+        "stops": [
+          0.25,
+          0.28,
+          0.55
+        ],
+        "rim_strength": 0.05,
+        "sheen": 0.25,
+        "outline_width": 0.0,
+        "specular": 0.95
+      },
+      "cloth": {
+        "match": [
+          "cloth",
+          "dress",
+          "skirt",
+          "shirt",
+          "blouse",
+          "jacket",
+          "coat",
+          "ribbon",
+          "scarf",
+          "sock",
+          "stocking",
+          "sleeve",
+          "collar",
+          "cuff",
+          "belt"
+        ],
+        "shadow_color": [
+          0.1,
+          0.1,
+          0.135
+        ],
+        "lit_color": [
+          0.22,
+          0.22,
+          0.28
+        ],
+        "stops": [
+          0.33,
+          0.36,
+          0.62
+        ],
+        "rim_strength": 0.22,
+        "sheen": 0.12,
+        "outline_width": 0.0026,
+        "specular": 0.25
+      },
+      "shoes": {
+        "match": [
+          "shoe",
+          "boot",
+          "sandal",
+          "sole"
+        ],
+        "shadow_color": [
+          0.055,
+          0.048,
+          0.062
+        ],
+        "lit_color": [
+          0.13,
+          0.115,
+          0.15
+        ],
+        "stops": [
+          0.33,
+          0.36,
+          0.62
+        ],
+        "rim_strength": 0.2,
+        "sheen": 0.15,
+        "outline_width": 0.0024,
+        "specular": 0.45
+      },
+      "accessory": {
+        "match": [
+          "accessory",
+          "ribbon",
+          "hairpin",
+          "clip",
+          "bag",
+          "jewel",
+          "chain",
+          "metal",
+          "button",
+          "zipper",
+          "charm",
+          "crown"
+        ],
+        "shadow_color": [
+          0.14,
+          0.12,
+          0.14
+        ],
+        "lit_color": [
+          0.85,
+          0.8,
+          0.82
+        ],
+        "stops": [
+          0.3,
+          0.33,
+          0.58
+        ],
+        "rim_strength": 0.4,
+        "sheen": 0.3,
+        "outline_width": 0.0018,
+        "specular": 0.85
+      },
+      "default": {
+        "match": [],
+        "shadow_color": [
+          0.09,
+          0.09,
+          0.11
+        ],
+        "lit_color": [
+          0.22,
+          0.22,
+          0.26
+        ],
+        "stops": [
+          0.33,
+          0.36,
+          0.62
+        ],
+        "rim_strength": 0.2,
+        "sheen": 0.1,
+        "outline_width": 0.0022,
+        "specular": 0.35
+      }
+    }
+  },
+  "accessories": [],
+  "studio": {
+    "key_energy": 1.35,
+    "fill_energy": 0.9,
+    "rim_energy": 0.75,
+    "world_strength": 0.55,
+    "bg_color": [
+      0.8,
+      0.83,
+      0.88
+    ],
+    "dome_radius_m": 5.6
+  },
+  "render": {
+    "resolution": [
+      1080,
+      1920
+    ],
+    "samples": 64,
+    "engine": "BLENDER_EEVEE",
+    "output_dir": "previews/v3",
+    "views": [
+      {
+        "file": "front.png",
+        "azimuth_deg": 0.0,
+        "elevation_deg": 4.0,
+        "distance_m": 3.3,
+        "focal_mm": 65.0,
+        "target_z_m": 0.86
+      },
+      {
+        "file": "three_quarter.png",
+        "azimuth_deg": 45.0,
+        "elevation_deg": 4.0,
+        "distance_m": 3.3,
+        "focal_mm": 65.0,
+        "target_z_m": 0.86
+      },
+      {
+        "file": "side.png",
+        "azimuth_deg": 90.0,
+        "elevation_deg": 4.0,
+        "distance_m": 3.3,
+        "focal_mm": 65.0,
+        "target_z_m": 0.86
+      },
+      {
+        "file": "back.png",
+        "azimuth_deg": 180.0,
+        "elevation_deg": 4.0,
+        "distance_m": 3.3,
+        "focal_mm": 65.0,
+        "target_z_m": 0.86
+      },
+      {
+        "file": "closeup_face_outfit.png",
+        "azimuth_deg": 25.0,
+        "elevation_deg": 6.0,
+        "distance_m": 1.15,
+        "focal_mm": 85.0,
+        "target_z_m": 1.42
+      }
+    ]
+  }
+}
